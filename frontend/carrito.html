@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>GamerX - Tu Carrito</title>
+    <style>
+        body { background: #0a0a0c; color: white; font-family: 'Rajdhani', sans-serif; padding: 20px; }
+.carrito-container { 
+    background: #16161a; 
+    padding: 30px; 
+    border-radius: 15px; 
+    border: 1px solid #333; 
+    max-width: 600px; 
+    margin: 0 auto; 
+}
+h1 { color: #00f2ff; font-family: 'Orbitron'; text-shadow: 0 0 10px #00f2ff; }
+.item-carrito { 
+    display: flex; 
+    justify-content: space-between; 
+    border-bottom: 1px solid #333; 
+    padding: 15px 0; 
+    font-size: 1.1rem;
+}
+.total { color: #00ff41; font-size: 2em; text-shadow: 0 0 5px #00ff41; margin-top: 30px; }
+.btn-pagar { 
+    background: #00ff41; color: black; border: none; padding: 15px; 
+    width: 100%; cursor: pointer; border-radius: 5px; font-family: 'Orbitron'; font-weight: bold; 
+}
+.btn-vaciar { background: transparent; color: #ff4444; border: 1px solid #ff4444; margin-top: 15px; cursor: pointer; padding: 5px 10px; border-radius: 5px; }
+a { color: #00f2ff; text-decoration: none; }    </style>
+</head>
+<body>
+    <div class="carrito-container">
+        <h1>🛒 Resumen de tu Compra</h1>
+        <div id="lista-items">
+            </div>
+        <div class="total">
+            Total a Pagar: <span id="total-precio">$0.00</span>
+        </div>
+        <br>
+        <button class="btn-pagar" onclick="finalizarCompra()">Confirmar Pedido y Pagar</button>
+        <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+        <p><a href="catalogo.html">← Seguir comprando</a></p>
+    </div>
+
+    <script src="carrito.js"></script>
+</body>
+</html>

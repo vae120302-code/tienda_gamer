@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GamerX - Gestión de Inventario</title>
+</head>
+<body>
+    <h1>Panel de Inventarios (Auxiliar)</h1>
+    
+    <section>
+        <h3>Actualizar Producto Existente</h3>
+        <input type="number" id="buscar-id" placeholder="ID del producto">
+        <button onclick="buscarParaEditar()">Cargar Datos</button>
+        
+        <form id="edit-form" style="display:none; margin-top:20px;">
+            <p>Producto: <span id="nombre-label"></span></p>
+            <label>Nuevo Precio:</label>
+            <input type="number" id="edit-precio" step="0.01"><br>
+            <label>Nuevo Stock:</label>
+            <input type="number" id="edit-stock"><br>
+            <button type="submit">Actualizar Inventario</button>
+        </form>
+    </section>
+
+    <script src="inventario.js"></script>
+</body>
+</html>

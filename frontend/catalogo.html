@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>GamerX - Catálogo Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Esto ajusta el grid de productos en celulares */
+@media (max-width: 600px) {
+    .grid-productos {
+        grid-template-columns: 1fr; /* Una sola columna de productos */
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem; /* Título más pequeño para que no se corte */
+    }
+
+    .header-top {
+        flex-direction: column; /* Logo arriba y botones abajo */
+        gap: 15px;
+        text-align: center;
+    }
+
+    .filtros-container {
+        max-width: 90%; /* Que el filtro ocupe casi todo el ancho */
+    }
+}
+        /* Fondo oscuro y fuentes futuristas */
+        body { 
+            background-color: #0a0a0c; 
+            color: #ffffff; 
+            font-family: 'Rajdhani', sans-serif; 
+            margin: 0; 
+            padding: 0; /* Quitamos el padding para que el header pegue a los bordes */
+        }
+
+        /* --- NUEVO HEADER CON BOTÓN DE CARRITO --- */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: #16161a;
+            border-bottom: 2px solid #00f2ff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f2ff;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.7);
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-nav {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-carrito {
+            border: 1px solid #00ff41;
+            color: #00ff41;
+        }
+
+        .btn-carrito:hover {
+            background: #00ff41;
+            color: #000;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        .btn-logout {
+            border: 1px solid #ff4444;
+            color: #ff4444;
+            background: transparent;
+        }
+
+        .btn-logout:hover {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        /* --- FIN HEADER --- */
+
+        h1 { 
+            text-align: center; 
+            font-family: 'Orbitron', sans-serif;
+            color: #00f2ff; 
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 40px 0;
+        }
+
+        .filtros-container {
+            background: #16161a;
+            padding: 15px;
+            border-radius: 10px;
+            border-bottom: 2px solid #00f2ff;
+            margin: 20px auto;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        select {
+            background: #25252b;
+            color: #00f2ff;
+            border: 1px solid #00f2ff;
+            padding: 8px;
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .grid-productos { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; 
+            padding: 20px; 
+        }
+
+        .card { 
+            background: #16161a; 
+            border: 1px solid #333; 
+            padding: 20px; 
+            border-radius: 15px; 
+            text-align: center; 
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #00f2ff;
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.3);
+        }
+
+        .card img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: contain; 
+            margin-bottom: 15px;
+        }
+
+        .precio { 
+            color: #00ff41; 
+            font-weight: bold; 
+            font-size: 1.6em; 
+            display: block;
+            margin: 10px 0;
+        }
+
+        .card button {
+            background: transparent;
+            color: #00f2ff;
+            border: 1px solid #00f2ff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background: #00f2ff;
+            color: #000;
+        }
+
+        .stock { color: #888; font-size: 0.9em; margin-bottom: 15px; }
+    /* ... tus otros estilos ... */
+
+    /* AGREGA ESTO AL FINAL DEL <style> */
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+        .box {
+            width: 100%; /* El cuadro de login ahora ocupa todo el ancho */
+            max-width: 320px;
+            padding: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+    </style>
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="logo-text">GAMERX</div>
+        <div class="nav-buttons">
+            <a href="carrito.html" class="btn-nav btn-carrito">🛒 Ver Carrito</a>
+            <button onclick="cerrarSesion()" class="btn-nav btn-logout">Salir</button>
+        </div>
+    </header>
+
+    <h1>GamerX Central</h1>
+    
+    <div class="filtros-container">
+        <label>Categoría Sector:</label>
+        <select id="filtro-categoria" onchange="cargarProductos()">
+            <option value="">Todas las Zonas</option>
+            <option value="Teclados">Teclados</option>
+            <option value="Mouse">Mouse</option>
+            <option value="Audífonos">Audífonos</option>
+        </select>
+    </div>
+
+    <div id="contenedor-productos" class="grid-productos">
+        </div>
+
+    <script src="catalogo.js"></script>
+    <script>
+        // Función rápida para cerrar sesión
+        function cerrarSesion() {
+            localStorage.clear(); // Limpia token y rol
+            window.location.href = 'principal.html';
+        }
+    </script>
+</body>
+</html>

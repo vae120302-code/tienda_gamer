@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>GamerX - Registro de Cliente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base igual a principal.html y catalogo.html */
+        body { 
+            background-color: #0a0a0c; 
+            color: #ffffff; 
+            font-family: 'Rajdhani', sans-serif; 
+            margin: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Contenedor del Formulario estilo Card */
+        .registro-container {
+            background: #16161a;
+            border: 1px solid #333;
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border-top: 3px solid #00f2ff; /* Detalle neón arriba */
+        }
+
+        h2 { 
+            font-family: 'Orbitron', sans-serif;
+            color: #00f2ff; 
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+            margin-top: 0;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: #00ff41; /* Verde neón para subtítulos */
+            margin-top: 25px;
+            border-left: 3px solid #00ff41;
+            padding-left: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Estilo de los campos de texto */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #25252b;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            box-sizing: border-box; /* Evita que el input se salga del borde */
+            transition: 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00f2ff;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            background: #2d2d35;
+        }
+
+        /* Grupo de inputs cortos (Dirección) */
+        .input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        /* Botón estilo GamerX */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: #00f2ff;
+            border: 2px solid #00f2ff;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00f2ff;
+            color: #000;
+            box-shadow: 0 0 20px #00f2ff;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .login-link a {
+            color: #00ff41;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        /* ... tus otros estilos ... */
+
+    /* AGREGA ESTO AL FINAL DEL <style> */
+    @media (max-width: 600px) {
+        body {
+            padding: 15px;
+            align-items: flex-start; /* Permite scroll si el formulario es largo */
+        }
+        .registro-container {
+            width: 100%;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        /* Hacemos que la calle, CP y Ciudad se vean uno debajo del otro en celular */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        h2 {
+            font-size: 1.4rem;
+        }
+    }
+</style>
+    </style>
+</head>
+<body>
+
+    <div class="registro-container">
+        <h2>RECLUTAMIENTO GAMER</h2>
+        
+        <form id="registro-form">
+            <h3>Datos Personales</h3>
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="email" id="email" placeholder="Correo electrónico" required>
+            <input type="password" id="password" placeholder="Crea una contraseña" required>
+
+            <h3>Dirección de Entrega</h3>
+            <input type="text" id="calle" placeholder="Calle y Número" required>
+            <div class="input-group">
+                <input type="text" id="cp" placeholder="C.P." required>
+                <input type="text" id="ciudad" placeholder="Ciudad" required>
+            </div>
+
+            <h3>Método de Pago</h3>
+            <input type="text" id="titular" placeholder="Nombre en la tarjeta" required>
+            <input type="text" id="tarjeta" placeholder="Número de tarjeta (16 dígitos)" required>
+            
+            <button type="submit">Finalizar Registro</button>
+        </form>
+
+        <div class="login-link">
+            ¿Ya tienes cuenta? <a href="cuenta.html">Inicia sesión aquí</a>
+        </div>
+    </div>
+
+    <script src="registro.js"></script>
+</body>
+</html>
